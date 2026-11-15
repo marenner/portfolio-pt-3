@@ -1,12 +1,14 @@
 /*
  * Import the express module
  * ES modules syntax allows us to use import/export 
-      * like in modern JavaScript and React applications
+ * like in modern JavaScript and React applications
  */
 import express from 'express';
 
 // Create an instance of an Express application
 const app = express();
+
+app.set('view engine', 'ejs');
 
 // Define the port number where our server will listen
 const PORT = 3002;
@@ -28,28 +30,31 @@ app.use(express.urlencoded({extended: true}));
  * res: allows us to send back a response to the client
  */
 app.get('/', (req, res) => {
-  res.sendFile(`${import.meta.dirname}/views/contact.html`);
+  res.render('home');
+});
+
+app.get('/contact', (req, res) => {
+  res.render('contact');
 });
 
 app.post('/submit', (req, res) => {
 
-    // Create a JSON object to store order data
+    // Create a JSON object to store submission data
     const submit = req.body;
     submit['timestamp'] = new Date();
 
-    // Add order object to orders array
+    // Add submission object to orders array
     submits.push(submit);
 
     console.log(submits);
 
     // Display confirmation page
-    res.sendFile(`${import.meta.dirname}/views/confirm.html`);
+    res.render('confirm', {submit});
 });
 
 // Add an admin route
-// Add an admin route
 app.get('/admin', (req, res) => {
-    res.send(submits);
+    res.render('admin', {submits});
 });
 
 /*

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Submission Received</title>
+        
+        <link rel="icon" href="images/briefcase-icon.png">
+        <link rel="stylesheet" href="styles/contact.css">
+    </head>
+    <body>
+        <%- include('partials/header') %>
+        <h1>Thank you for your submission, <%= submit.fname %>!</h1>
+        <p>
+            Name: <%= submit.fname %> <%= submit.lname %>
+        </p>
+        <p>
+            Email: <%= submit.email %>
+        </p>
+        <p>
+            LinkedIn: <%= submit.linked %>
+        </p>
+        <p>
+            Job Title: <%= submit.job %>
+        </p>
+        <p>
+            Company: <%= submit.comp %>
+        </p>
+        <p>
+            How did we meet?: 
+                <% if (submit.fill.trim() != "") { %>
+                    Other (<%= submit.fill %>)
+                <% } else { %>
+                    <%= submit.meet %>
+                <% } %>
+        </p>
+        <p>
+            Message: <%= submit.mess %>
+        </p>
+        <p>Mailing List: 
+            <% if (submit.mailingList == "Yes") { %>
+                Yes (<%= submit.form %>)
+            <% } else { %>
+                No
+            <% } %></p>
+        <p>Date/Time: <%= submit.timestamp %></p>
+        <a href="/" id="return">Return</a>
+    </body>
+</html>

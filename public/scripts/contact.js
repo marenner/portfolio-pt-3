@@ -33,8 +33,8 @@ document.getElementById("contact-form").onsubmit = () => {
         isValid = false;                                                // mark entire form as invalid until next submit
     }
 
-    let size = document.getElementById("meet").value;
-    if (size == "none") {                                               // check if a valid option was selected
+    let val = document.getElementById("meet").value;
+    if (val == "none") {                                               // check if a valid option was selected
         document.getElementById("err-meeting").style.display = "block"; // if fail: display error message
         isValid = false;                                                // mark entire form as invalid until next submit
     }

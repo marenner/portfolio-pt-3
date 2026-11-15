@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin</title>
+        <link rel="icon" href="images/pizza-icon.png">          <!--Favicon-->
+        <!-- Add data table resources -->
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
+        <link rel="Stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
+    </head>
+    <body>
+        <%- include('partials/header') %>
+        <h1>Submissions</h1>
+        <table id="submit-table" class="display">
+            <thead>
+                <th>Name</th>
+                <th>Email</th>
+                <th>LinkedIn</th>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Met</th>
+                <th>Message</th>
+                <th>Mailing List</th>
+                <th>Date/Time</th>
+            </thead>
+            <tbody>
+                <% submits.forEach(submit => { %>
+                    <tr>
+                        <td>
+                            <%= submit.fname %> <%= submit.lname %>
+                        </td>
+                        <td>
+                            <%= submit.email %>
+                        </td>
+                        <td>
+                            <%= submit.linked %>
+                        </td>
+                        <td>
+                            <%= submit.job %>
+                        </td>
+                        <td>
+                            <%= submit.comp %>
+                        </td>
+                        <td>
+                            <% if (submit.fill.trim() != "") { %>
+                                Other (<%= submit.fill %>)
+                            <% } else { %>
+                                <%= submit.meet %>
+                            <% } %>
+                        </td>
+                        <td>
+                            <%= submit.mess %>
+                        </td>
+                        <td>
+                            <% if (submit.mailingList == "Yes") { %>
+                                Yes (<%= submit.form %>)
+                            <% } else { %>
+                                No
+                            <% } %></p>
+                        </td>
+                        <td>
+                            <%= submit.timestamp %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <script>
+            new DataTable('#submit-table');
+        </script>
+    </body>
+</html>

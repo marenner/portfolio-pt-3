@@ -9,8 +9,9 @@
         <link rel="stylesheet" href="styles/contact.css">
         <script src="scripts/contact.js" defer></script>
     </head>
-    <h1 id="title">Contact Form</h1>
     <body>
+        <%- include('partials/header') %>
+        <h1 id="title">Contact Form</h1>
         <form id="contact-form" action="/submit" method="post">
             <div id = "first-name">
                 <label for="fname">First Name</label>
@@ -18,28 +19,33 @@
                 <input type="text" id="fname" name="fname">
                 <span class="err" id="err-fname">Please enter a valid first name.</span>
             </div>
+
             <div id = "last-name">
                 <label for="lname">Last Name</label>
                 <br>
                 <input type="text" id="lname" name="lname">
                 <span class="err" id="err-lname">Please enter a valid last name.</span>
             </div>
+
             <div id = "job-title">
                 <label for="job">Job Title</label>
                 <br>
                 <input type="text" id="job" name="job">
             </div>
+
             <div id = "company">
                 <label for="comp">Company</label>
                 <br>
                 <input type="text" id="comp" name="comp">
             </div>
+
             <div id = "linkedin">
                 <label for="linked">LinkedIn URL</label>
                 <br>
                 <input type="text" id="linked" name="linked">
                 <span class="err" id="err-linkedin">Please enter a valid LinkedIn address.</span>
             </div>
+
             <div id = "email-address">
                 <label for="email">Email Address</label>
                 <br>
@@ -53,12 +59,13 @@
                 <br>
                 <select id="meet" name="meet">
                     <option value="none">Please select</option>
-                    <option value="inperson">In person</option>
-                    <option value="online">Online</option>
-                    <option value="other">Other</option>
+                    <option value="In-person">In person</option>
+                    <option value="Online">Online</option>
+                    <option value="Other">Other</option>
                 </select>
                 <span class="err" id="err-meeting">Please select a method.</span>
             </div>
+
             <div id="fill-in">
                 <label for="fill">Other (please specify)</label>
                 <br>
@@ -72,20 +79,19 @@
             </div>
 
             <div id="misc">
-                <input type="checkbox" id="mailing-list" name="mailing-list" value="y">
-                <label for="mailing-list">Please add me to your mailing list</label>
+                <input type="checkbox" id="mailingList" name="mailingList" value="Yes">
+                <label for="mailingList">Please add me to your mailing list</label>
 
                 <div id="format">
                     Choose an email format:
-                    <input type="radio" id="html" name="form" value="html">
+                    <input type="radio" id="html" name="form" value="HTML">
                     <label for="html">HTML</label>
-                    <input type="radio" id="text" name="form" value="text">
+                    <input type="radio" id="text" name="form" value="Text">
                     <label for="text">Text</label>
                 </div>
 
                 <button type="submit" id="submit-button">Submit</button>
             </div>
         </form>
-        <a href="https://github.com/marenner/portfolio-pt-3">GitHub</a>
     </body>
 </html>
