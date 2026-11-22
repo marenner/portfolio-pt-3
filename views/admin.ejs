@@ -13,8 +13,9 @@
     <body>
         <%- include('partials/header') %>
         <h1>Submissions</h1>
-        <table id="submit-table" class="display">
+        <table id="contact-table" class="display">
             <thead>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>LinkedIn</th>
@@ -26,42 +27,47 @@
                 <th>Date/Time</th>
             </thead>
             <tbody>
-                <% submits.forEach(submit => { %>
+                <% contacts.forEach(contact => { %>
                     <tr>
                         <td>
-                            <%= submit.fname %> <%= submit.lname %>
+                            <%= contact.id %>
                         </td>
                         <td>
-                            <%= submit.email %>
+                            <%= contact.fname %> <%= contact.lname %>
                         </td>
                         <td>
-                            <%= submit.linked %>
+                            <%= contact.email %>
                         </td>
                         <td>
-                            <%= submit.job %>
+                            <%= contact.linkedin %>
                         </td>
                         <td>
-                            <%= submit.comp %>
+                            <%= contact.title %>
                         </td>
                         <td>
-                            <% if (submit.fill.trim() != "") { %>
-                                Other (<%= submit.fill %>)
+                            <%= contact.company %>
+                        </td>
+                        <td>
+                            <% if (!(Object.is(contact.meetingFill, undefined) ||
+                                    Object.is(contact.meetingFill, null)) &&
+                                    contact.meetingFill.trim() != "") { %>
+                                Other (<%= contact.meetingFill %>)
                             <% } else { %>
-                                <%= submit.meet %>
+                                <%= contact.meeting %>
                             <% } %>
                         </td>
                         <td>
-                            <%= submit.mess %>
+                            <%= contact.message %>
                         </td>
                         <td>
-                            <% if (submit.mailingList == "Yes") { %>
-                                Yes (<%= submit.form %>)
+                            <% if (contact.mailingList == "Yes") { %>
+                                Yes (<%= contact.format %>)
                             <% } else { %>
                                 No
                             <% } %></p>
                         </td>
                         <td>
-                            <%= submit.timestamp %>
+                            <%= contact.timestamp %>
                         </td>
                     </tr>
                 <% }); %>
@@ -69,7 +75,7 @@
         </table>
 
         <script>
-            new DataTable('#submit-table');
+            new DataTable('#contact-table');
         </script>
     </body>
 </html>
