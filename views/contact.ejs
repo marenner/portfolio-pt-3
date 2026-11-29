@@ -12,6 +12,14 @@
     <body>
         <%- include('partials/header') %>
         <h1 id="title">Contact Form</h1>
+
+        <!-- Display server-side error messages -->
+        <% if (errors) { %>
+            <% errors.forEach(error => { %>
+                <p><%= error %></p>
+            <% }) %>
+        <% } %>
+
         <form id="contact-form" action="/submit" method="post">
             <div id = "first-name">
                 <label for="fname">First Name</label>

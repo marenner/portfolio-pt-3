@@ -30,6 +30,9 @@ const pool = mysql2.createPool({
 // express-session lets the server "remember" users between requests
 import session from 'express-session';
 
+// Import server-side validation function
+import {validateForm} from './validation.js'; 
+
 // Define the port number where our server will listen
 const PORT = 3002;
 
@@ -91,7 +94,7 @@ app.get('/', (req, res) => {
 });
 
 app.get('/contact', (req, res) => {
-  res.render('contact');
+  res.render('contact', { errors: null });
 });
 
 app.post('/submit', async(req, res) => {
@@ -101,6 +104,15 @@ app.post('/submit', async(req, res) => {
     // Add timestamp
     submit['timestamp'] = new Date();
     //If mailing list is not checked, set value to "No"
+
+    // Validate the data on the *server*
+    const valid = validateForm(submit);
+    if (!valid.isValid) {
+        console.log(valid);
+        res.render('contact', { errors: valid.errors });
+        return;
+    }
+
     if (submit['mailingList'] === null || submit['mailingList'] === undefined) {
       submit['mailingList'] = 'No';
     }
