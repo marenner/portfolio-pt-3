@@ -15,6 +15,21 @@ form {
     grid-template-columns: 2fr 1fr 1fr 2fr;
     grid-template-rows: repeat(6, auto);
     gap: 2rem;
+    @media screen and (max-width: 768px) {
+        grid-template-areas: 
+        "title"
+        "first-name"
+        "last-name"
+        "job-title"
+        "company"
+        "linkedin"
+        "email-address"
+        "meeting"
+        "fill-in"
+        "message"
+        "misc";
+        grid-template-columns: 1fr;
+    }
 }
 #title {
     grid-area: title;
