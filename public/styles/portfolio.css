@@ -1,0 +1,67 @@
+:root {
+    --primary-bg-color: darkgrey;
+    --text-color: black;
+    --title-color: darkblue;
+    --link-color: blue;
+    --border-color: darkblue;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: var(--primary-bg-color);
+}
+#main {
+    margin: 0.5rem;
+    border: 2px solid var(--border-color);
+    padding: 1rem;
+    text-wrap: wrap;
+    font-size: 14pt;
+    display: grid;
+    grid-template-areas: 
+        "title title"
+        "p1 p2";
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    @media screen and (max-width: 768px) {
+        grid-template-areas: 
+        "title"
+        "p1"
+        "p2";
+        grid-template-columns: 1fr;
+    }
+}
+h1, h2 {
+    color: var(--title-color);
+}
+h1 {
+    font-size: 32pt;
+}
+h2 {
+    font-size: 20pt;
+}
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+dt, dd {
+    margin-bottom: 4px;
+    padding-left: 1rem;
+}
+dd, li {
+    display: list-item;
+    list-style-type: "-";
+    padding-inline-start: 1rem;
+}
+
+/* grid area definitions */
+#title {
+    grid-area: title;
+    text-align: center;
+}
+#p1 {
+    grid-area: p1;
+}
+#p2 {
+    grid-area: p2;
+}
