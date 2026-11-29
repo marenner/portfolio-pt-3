@@ -104,6 +104,10 @@ app.get('/admin', async(req, res) => {
     }
 });
 
+app.get('/portfolio', (req, res) => {
+  res.render('portfolio');
+});
+
 /*
  * Start the server and tell it listen on the port
  * specified above. Note the backticks!
