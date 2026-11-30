@@ -53,6 +53,9 @@ dd, li {
     list-style-type: "-";
     padding-inline-start: 1rem;
 }
+img {
+    width: 100%;
+}
 
 /* grid area definitions */
 #title {
