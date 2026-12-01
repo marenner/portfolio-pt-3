@@ -6,12 +6,12 @@ export function validateForm(data) {
     const errors = [];
 
     // validate first name
-    if(data.fname === "") {
+    if(data.fname.trim() === "") {
         errors.push("First name must be provided.");
     }
 
     // validate last name
-    if(data.lname === "") {
+    if(data.lname.trim() === "") {
         errors.push("Last name must be provided.");
     }
 

@@ -41,10 +41,6 @@ app.use(express.static('public'));
 // Add "middleware" to allow the app to parse form data
 // Access form data through req.body
 app.use(express.urlencoded({extended: true}));
-
-// Add "middleware" to allow the app to parse form data
-// Access form data through req.body
-app.use(express.urlencoded({ extended: true }));
  
 /* ==================== SESSION MIDDLEWARE ====================
  * A SESSION lets the server remember a user between requests.
@@ -139,14 +135,19 @@ app.post('/submit', async(req, res) => {
         submit.timestamp
     ];
 
-    // Execute the query
-    const [result] = await pool.execute(sql, params);
+    try {
+        // Execute the query
+        const [result] = await pool.execute(sql, params);
 
-    // Get the id from the newly inserted row
-    submit.id = result.insertId;
+        // Get the id from the newly inserted row
+        submit.id = result.insertId;
 
-    // Display confirmation page
-    res.render('confirm', {submit});
+        // Display confirmation page
+        res.render('confirm', {submit});
+    } catch (err) {
+        console.error('Database error: ', err);
+        res.status(500).sendStatus('Database error occurred.');
+    }
 });
 
 // Display the login page - http://localhost:3000/login
@@ -198,7 +199,7 @@ app.get('/admin', requireLogin, async(req, res) => {
         res.render('admin', {contacts});
     } catch(err) {
         console.error('Database error: ', err);
-        res.status(500).sendStatus('Database error occurred.');
+        res.status(500).send('Database error occurred.');
     }
 });
 
